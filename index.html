@@ -468,5 +468,35 @@
       }
     }
   </script>
+<style>
+  .auto-p-img { width: 100%; aspect-ratio: 16/10; background: #091122; border-radius: 8px; overflow: hidden; margin-bottom: 12px; cursor: zoom-in; border: 1px solid #1e293b; }
+  .auto-p-img img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.25s; }
+  .auto-p-img:hover img { transform: scale(1.04); }
+  #imgZoomModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 9999; align-items: center; justify-content: center; cursor: zoom-out; }
+  #imgZoomModal.active { display: flex; }
+  #imgZoomModal img { max-width: 92vw; max-height: 88vh; border-radius: 10px; }
+</style>
+<div id="imgZoomModal" onclick="this.classList.remove('active')"><img id="zoomImgTarget" src="" alt="3D Concept Rendering"></div>
+<script>
+  (function() {
+    const files = ['01.png','02.png','03.png','04.png','10.png','12.jpg','13.jpg','14.jpeg','16.jpg','17.jpg','18.jpg','19.jpg','21.jpg','22.jpg'];
+    const cards = document.querySelectorAll('.patent-card');
+    cards.forEach((card, idx) => {
+      if (files[idx]) {
+        const box = document.createElement('div');
+        box.className = 'auto-p-img';
+        box.onclick = () => {
+          document.getElementById('zoomImgTarget').src = files[idx];
+          document.getElementById('imgZoomModal').classList.add('active');
+        };
+        const img = document.createElement('img');
+        img.src = files[idx];
+        img.loading = 'lazy';
+        box.appendChild(img);
+        card.insertBefore(box, card.firstChild);
+      }
+    });
+  })();
+</script>
 </body>
 </html>
