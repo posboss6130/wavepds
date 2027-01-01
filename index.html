@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WavePDS Co., Ltd. | 주식회사 웨이브피디에스 — Non-Catalytic 3D RF Circuit & Advanced Materials</title>
+  <meta name="description" content="비촉매 판상 구리 플레이크 무전해 동도금(PDS) 기반 초저원가 3D 초고주파(5G/6G·LEO 위성·전장·로봇·EV 배터리) 회로·안테나·센서 원천기술" />
+  <style>
+    :root {
+      --bg-dark: #070d19;
+      --bg-card: #0f172a;
+      --bg-card-hover: #16213a;
+      --border: #1e293b;
+      --primary: #38bdf8;
+      --accent: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+    body.lang-ko .en { display: none !important; }
+    body.lang-en .ko { display: none !important; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7, 13, 25, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1200px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .logo-badge {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #070d19; font-weight: 900; font-size: 16px;
+      padding: 6px 10px; border-radius: 8px; letter-spacing: 0.5px;
+    }
+    .brand-text strong { display: block; font-size: 16px; letter-spacing: -0.3px; }
+    .brand-text span { display: block; font-size: 11px; color: var(--text-muted); }
+    nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    nav a {
+      color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--primary); }
+    .lang-btn {
+      background: var(--bg-card); border: 1px solid var(--primary); color: var(--primary);
+      padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .lang-btn:hover { background: var(--primary); color: var(--bg-dark); }
+
+    /* Container & Sections */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+    .section-tag {
+      display: inline-block; color: var(--primary); font-size: 12px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px;
+    }
+    h2 { font-size: 30px; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.5px; }
+    .section-desc { color: var(--text-muted); max-width: 820px; margin-bottom: 40px; font-size: 16px; }
+
+    /* Hero */
+    .hero { padding: 90px 0 80px; background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 55%); }
+    .hero-pill {
+      display: inline-block; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--primary); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 22px;
+    }
+    .hero h1 { font-size: clamp(28px, 4.2vw, 44px); font-weight: 800; line-height: 1.28; margin-bottom: 20px; letter-spacing: -0.8px; }
+    .hero h1 em { font-style: normal; color: var(--primary); }
+    .hero p.sub { font-size: 17px; color: var(--text-muted); max-width: 850px; margin-bottom: 32px; }
+    .cta-group { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 52px; }
+    .btn-primary {
+      background: var(--primary); color: #070d19; padding: 13px 24px; border-radius: 8px;
+      font-weight: 700; text-decoration: none; font-size: 15px;
+    }
+    .btn-secondary {
+      background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
+      padding: 13px 24px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 15px;
+    }
+    .btn-secondary:hover { border-color: var(--primary); }
+
+    /* Metrics Grid */
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .metric-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
+    }
+    .metric-val { font-size: 28px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .metric-label { font-size: 14px; color: var(--text-muted); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; background: var(--bg-card); min-width: 720px; }
+    th, td { padding: 16px 18px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { background: #131e36; color: var(--text-main); font-weight: 700; }
+    td.highlight { background: rgba(56, 189, 248, 0.08); color: #e0f2fe; font-weight: 600; }
+
+    /* Applications Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.45); }
+    .card h3 { font-size: 18px; margin-bottom: 10px; color: #fff; }
+    .card p { font-size: 14px; color: var(--text-muted); }
+
+    /* Patents */
+    .patent-group-title {
+      font-size: 19px; font-weight: 700; margin: 36px 0 18px; padding-left: 12px;
+      border-left: 4px solid var(--primary); color: #fff;
+    }
+    .patent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+    .patent-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px;
+    }
+    .patent-badge {
+      display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 5px;
+      background: rgba(16, 185, 129, 0.15); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 10px; font-family: monospace;
+    }
+    .patent-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; line-height: 1.45; color: #f1f5f9; }
+    .patent-card p { font-size: 13px; color: var(--text-muted); }
+    .pipeline-note {
+      margin-top: 24px; padding: 16px 20px; background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 10px; font-size: 14px; color: #fde68a;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 32px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px;
+    }
+    .info-list { list-style: none; }
+    .info-list li { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .info-list strong { display: inline-block; width: 130px; color: var(--primary); }
+
+    footer { padding: 32px 20px; text-align: center; font-size: 13px; color: var(--text-muted); }
+  </style>
+</head>
+<body class="lang-ko">
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="logo-badge">WP</div>
+        <div class="brand-text">
+          <strong>WavePDS Co., Ltd. <span class="ko">| 주식회사 웨이브피디에스 (설립예정)</span></strong>
+          <span>Non-Catalytic 3D RF Circuit &amp; Advanced Materials</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#technology"><span class="ko">핵심기술</span><span class="en">Technology</span></a>
+        <a href="#applications"><span class="ko">적용분야</span><span class="en">Applications</span></a>
+        <a href="#patents"><span class="ko">지식재산권 (14건)</span><span class="en">Patents (14)</span></a>
+        <a href="#track-record"><span class="ko">양산실적</span><span class="en">Track Record</span></a>
+        <a href="#contact"><span class="ko">문의하기</span><span class="en">Contact</span></a>
+        <button class="lang-btn" onclick="toggleLang()">EN / KR</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Section 1: Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-pill">Non-Catalytic Copper Flake Electroless Plating (PDS) · Pd-Free · LDS-Free · FCCL-Free</div>
+      <h1 class="ko">실험실에 갇힌 나노 신소재가 아닌,<br><em>대기업 수백만 대 양산</em>으로 증명된 비촉매 3D 초고주파 회로·안테나 해법</h1>
+      <h1 class="en">Proven in <em>Millions of Mass-Produced Devices</em>,<br>Not Trapped in a Lab: Non-Catalytic 3D RF Circuit &amp; Antenna Solutions</h1>
+
+      <p class="sub ko">팔라듐(Pd) 촉매, 고가 LDS 특수 수지, LCP-FCCL 동박적층판 없이 기존 사출 성형물과 연성 필름 위에 직접 회로를 구현하는 차세대 <strong>비촉매 판상 구리 플레이크 무전해 동도금(PDS)</strong> 원천기술로 제조 원가 최대 48~55% 절감과 공정 단순화를 실현합니다.</p>
+      <p class="sub en">Next-generation <strong>Non-Catalytic Copper Flake Electroless Plating (PDS)</strong> directly formed on 3D molded plastics and flexible substrates without Palladium catalysts, expensive LDS resins, or FCCL — achieving up to 48–55% cost reduction.</p>
+
+      <div class="cta-group">
+        <a href="#contact" class="btn-primary"><span class="ko">기술 문의 및 시편 상담</span><span class="en">Request Sample &amp; Inquiry</span></a>
+        <a href="#patents" class="btn-secondary"><span class="ko">14대 출원 특허 포트폴리오 보기</span><span class="en">View 14 Filed Patents</span></a>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val"><span class="ko">14건 출원 완료</span><span class="en">14 Patents Filed</span></div>
+          <div class="metric-label"><span class="ko">단독 원천·응용 특허 포트폴리오 (2026.12~2027.01)</span><span class="en">Sole Core &amp; Applied Patent Portfolio (Dec 2026–Jan 2027)</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">48~55%</div>
+          <div class="metric-label"><span class="ko">기존 LDS·FPCB·와이어 하네스 대비 단위 제조원가 절감</span><span class="en">Manufacturing Cost Reduction vs. LDS / FPCB</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">≤ 2.8 μΩ·cm</div>
+          <div class="metric-label"><span class="ko">벌크 구리에 근접한 초저 비저항 순수 구리 도체 구현</span><span class="en">Near-Bulk Copper Electrical Resistivity</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val"><span class="ko">수백만 대 양산</span><span class="en">Millions Proven</span></div>
+          <div class="metric-label"><span class="ko">글로벌 대기업(삼성·LG) 플래그십 단말기 양산 검증 레퍼런스</span><span class="en">Mass-Production Proven in Global Tier-1 Devices</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Core Technology -->
+  <section id="technology">
+    <div class="container">
+      <div class="section-tag">CORE TECHNOLOGY</div>
+      <h2 class="ko">기존 공정의 한계를 넘는 비촉매 판상 구리 플레이크 PDS 공법</h2>
+      <h2 class="en">Non-Catalytic Copper Flake PDS Process Breaking Manufacturing Limits</h2>
+      <p class="section-desc ko">그래핀·맥신 등 실험실 나노 잉크는 입자 간 접촉 저항과 분산 불안정으로 양산 적용이 어렵습니다. 웨이브피디에스는 1~15㎛ 3단 입도 판상 구리 플레이크 시드 인쇄와 선택적 산 에칭, 순수 무전해 동도금 결합 공정을 통해 <strong>강력한 계면 밀착력(0.6 N/mm 이상 / ASTM 5B)과 초저손실 고주파 특성(Df ≤ 0.0025 대응)</strong>을 동시에 구현합니다.</p>
+      <p class="section-desc en">Unlike lab-bound nanomaterials suffering from high contact resistance and oxidation, WavePDS utilizes multi-size platelet copper flake seed printing, selective acid etching, and pure electroless copper plating—delivering superior adhesion (≥ 0.6 N/mm, ASTM 5B) and ultra-low dielectric loss performance.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="ko">비교 항목</span><span class="en">Category</span></th>
+              <th><span class="ko">기존 LDS 공법</span><span class="en">Conventional LDS</span></th>
+              <th><span class="ko">기존 FPCB / FCCL 에칭</span><span class="en">Conventional FPCB / FCCL</span></th>
+              <th><span class="ko">WavePDS 비촉매 PDS 공법</span><span class="en">WavePDS Non-Catalytic PDS</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><span class="ko">소재 및 촉매</span><span class="en">Materials &amp; Catalyst</span></strong></td>
+              <td><span class="ko">고가 특수 LDS 수지 + 팔라듐(Pd) 촉매 필수</span><span class="en">Expensive LDS Resin + Pd Catalyst</span></td>
+              <td><span class="ko">고가 동박적층판(FCCL) + 포토마스크</span><span class="en">Expensive FCCL + Photomask</span></td>
+              <td class="highlight"><span class="ko">범용·저유전 사출물(PC·m-PPE·LCP) 및 필름 / Pd 촉매 0%</span><span class="en">Standard/Low-Loss Plastics &amp; Films / 0% Pd Catalyst</span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="ko">공정 방식</span><span class="en">Process Type</span></strong></td>
+              <td><span class="ko">3D 레이저 패터닝 + 무전해 동·니켈 도금</span><span class="en">3D Laser Structuring + Plating</span></td>
+              <td><span class="ko">노광·현상·화학 에칭(폐액 다량) + 수작업 조립</span><span class="en">Subtractive Etching + Manual Assembly</span></td>
+              <td class="highlight"><span class="ko">직접 인쇄 + 선택적 산 에칭 + 순수 가산법(Additive) 무전해 동도금</span><span class="en">Direct Printing + Selective Acid Etching + Pure Additive Cu</span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="ko">고주파(5G/6G) 특성</span><span class="en">RF Performance</span></strong></td>
+              <td><span class="ko">자성 니켈(Ni) 중간층으로 표피 손실 발생</span><span class="en">Skin-effect loss due to Ni layer</span></td>
+              <td><span class="ko">접착층 손실 및 3D 입체 기구 일체화 불가</span><span class="en">Adhesive loss &amp; no 3D integration</span></td>
+              <td class="highlight"><span class="ko">무니켈(Ni-less) 선택 적용 및 3D 기구물 직접 일체화 구현</span><span class="en">Ni-less Option &amp; Direct 3D Structural Integration</span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="ko">원가 및 설비 효율</span><span class="en">Cost &amp; CAPEX</span></strong></td>
+              <td><span class="ko">고가 레이저 설비 투자 및 원소재 고단가</span><span class="en">High Laser CAPEX &amp; Material Cost</span></td>
+              <td><span class="ko">금형·타발·점착·조립 공수 과다</span><span class="en">High Assembly &amp; Tooling Cost</span></td>
+              <td class="highlight"><span class="ko">기존 사출·인쇄 라인 호환 / 제조 원가 48~55% 혁신 절감</span><span class="en">Compatible with Existing Lines / 48–55% Cost Reduction</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Applications -->
+  <section id="applications">
+    <div class="container">
+      <div class="section-tag">TARGET APPLICATIONS</div>
+      <h2 class="ko">4대 핵심 산업별 양산 적용 분야</h2>
+      <h2 class="en">Four Core Industrial Application Domains</h2>
+      <p class="section-desc ko">선폭·선간격 1.0 mm 이상 양산 표준 규격을 기반으로 높은 수율과 원가 경쟁력을 동시에 확보할 수 있는 4대 전략 시장에 집중합니다.</p>
+      <p class="section-desc en">Focusing on four strategic markets where mass-production line/space standards (≥ 1.0 mm) maximize yield and cost competitiveness.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span class="ko">01. 5G/6G 모바일 &amp; 웨어러블·XR 단말기</span><span class="en">01. 5G/6G Mobile, Wearable &amp; XR Devices</span></h3>
+          <p class="ko">스마트폰·태블릿 내부 3D 안테나 캐리어(고가 LDS 대체), 메탈 프레임 밀리미터파 신호 투과창, 외장 m-PPE 백커버 일체형 안테나, 다중 대역 격리·흡수 일체형 캐리어, 폴더블 힌지 비접촉 가변 커플링 안테나 및 스마트워치·웨어러블 충격흡수·인체 디튜닝 방지 이종수지 오버몰딩 안테나</p>
+          <p class="en">Internal 3D antenna carriers (LDS replacement), mmWave windows, m-PPE back-cover antennas, multi-band absorber-integrated carriers, non-contact foldable hinge antenna modules, and insert-overmolded wearable antennas.</p>
+        </div>
+        <div class="card">
+          <h3><span class="ko">02. 자율주행차 &amp; 전기차(EV) 전장</span><span class="en">02. Automotive &amp; EV Electronics</span></h3>
+          <p class="ko">범퍼·사이드미러·B필러 외장 V2X·UWB·레이더 하우징, 77/79GHz 레이더·라이다·ADAS 카메라 저전압 면상 발열·제상 커버, 전기차(EV)·ESS 배터리 셀 홀더 일체형 평탄 상면 센싱 캐리어 모듈</p>
+          <p class="en">Exterior V2X/UWB/Radar housings, 77/79GHz Radar &amp; LiDAR low-voltage defrosting covers, and flat-top EV/ESS battery cell holder integrated sensing carrier modules.</p>
+        </div>
+        <div class="card">
+          <h3><span class="ko">03. 저궤도 위성통신 &amp; 5G/6G 인프라</span><span class="en">03. LEO Satellite &amp; 5G/6G Infra</span></h3>
+          <p class="ko">평판 위상배열 위성 단말기·mmWave CPE/스몰셀 상부 기생 패치 어레이·벌집 격벽 일체형 레이돔 모듈, Wi-Fi 7 공유기 다중 대역 매칭리스 단면 초광대역 안테나 모듈</p>
+          <p class="en">Flat phased-array satellite terminal &amp; mmWave CPE radome modules with parasitic patch arrays and honeycomb septa, plus Wi-Fi 7 matching-less wideband antennas.</p>
+        </div>
+        <div class="card">
+          <h3><span class="ko">04. 고방열 RF &amp; 휴머노이드 로봇·스마트 기구물</span><span class="en">04. High-Thermal RF, Robotics &amp; Smart Devices</span></h3>
+          <p class="ko">고출력 전력증폭기(GaN PA)·통신 모듈용 고방열·저유전 세라믹 복합기판 회로 모듈, 협동·휴머노이드 로봇 고정 3D 곡면 근접·촉각 전자피부(E-Skin) 센서 커버, 가전·IoT 대면적 저온 유연 회로 기구물</p>
+          <p class="en">High-thermal ceramic composite RF modules for GaN PAs, 3D curved proximity &amp; tactile E-Skin sensor covers for humanoid/collaborative robots, and low-temp large-area flexible circuits for smart appliances and IoT.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Patents (14 Filed) -->
+  <section id="patents">
+    <div class="container">
+      <div class="section-tag">INTELLECTUAL PROPERTY</div>
+      <h2 class="ko">독점 지식재산권 포트폴리오 (14대 원천·응용 특허 출원 완료)</h2>
+      <h2 class="en">Proprietary Intellectual Property Portfolio (14 Core &amp; Applied Patents Filed)</h2>
+      <p class="section-desc ko">원천 소재·공정부터 3D 하우징, 위상배열 레이돔, 로봇 전자피부, 전장 제상 및 EV 배터리 센싱 캐리어까지 <strong>총 14건의 단독 특허 출원을 완료</strong>하여 빈틈없는 기술 장벽을 구축했습니다.</p>
+      <p class="section-desc en">Built an airtight patent barrier with <strong>14 sole patent applications filed</strong> spanning core materials/processes to 3D housings, phased-array radomes, robotics E-Skin, automotive defrosters, and EV battery sensing carriers.</p>
+
+      <!-- Phase 1: 5 Patents -->
+      <div class="patent-group-title">
+        <span class="ko">1단계 원천 특허 5건 — 출원 완료 (2026.12.11)</span>
+        <span class="en">Phase 1: 5 Core Process &amp; Material Patents — Filed (Dec 11, 2026)</span>
+      </div>
+      <div class="patent-grid">
+        <div class="patent-card">
+          <div class="patent-badge">제1호 · 출원번호 10-2026-0257912</div>
+          <h4><span class="ko">구리 플레이크 잉크를 이용한 인쇄 및 선택적 산 에칭 기반의 무전해 동도금 회로 형성 방법</span><span class="en">Electroless Copper Circuit Formation via Copper Flake Ink Printing &amp; Selective Acid Etching</span></h4>
+          <p><span class="ko">3D PC 사출물 무전처리 패드 인쇄 및 초박막 고인 Ni-Au 원천 공법</span><span class="en">3D Molded PC Non-Pretreatment &amp; High-P Ni-Au Core Process</span></p>
+        </div>
+        <div class="patent-card">
+          <div class="patent-badge">제2호 · 출원번호 10-2026-0257914</div>
+          <h4><span class="ko">표면 전처리된 연성 폴리이미드계 필름 상의 구리 플레이크 잉크 인쇄 및 선택적 산 에칭 기반 무전해 동도금을 이용한 유연 회로기판 및 안테나 제조 방법</span><span class="en">Flexible PCB &amp; Antenna on Surface-Modified Polyimide Films (PI/MPI/CPI)</span></h4>
+          <p><span class="ko">고내열 PI·MPI 및 광학 투명 CPI 단층 연성 회로·안테나</span><span class="en">High-Heat PI/MPI &amp; Transparent CPI Flexible Circuits</span></p>
+        </div>
+        <div class="patent-card">
+          <div class="patent-badge">제3호 · 출원번호 10-2026-0257915</div>
+          <h4><span class="ko">비촉매 구리 플레이크 인쇄 및 선택적 산 에칭 무전해 동도금 기반의 고주파 액정폴리머 회로 기판 및 이의 제조방법</span><span class="en">High-Frequency Liquid Crystal Polymer (LCP) Circuit Substrate</span></h4>
+          <p><span class="ko">초저유전손실·초저흡습 순수 LCP 기판 (LCP-FCCL 대체)</span><span class="en">Ultra-Low Loss &amp; Low-Moisture Pure LCP Substrate</span></p>
+        </div>
+        <div class="patent-card">
+          <div class="patent-badge">제4호 · 출원번호 10-2026-0257916</div>
+          <h4><span class="ko">연성 고분자 필름 상의 선택적 산 에칭 기반 무전해 동도금을 이용한 유연 회로기판 및 그 제조 방법</span><span class="en">Low-Temperature Flexible Circuit Board on Polymer Films (PET/PP)</span></h4>
+          <p><span class="ko">저내열 PET·PP 100℃ 이하 저온 건조 초저원가 대면적 유연 회로</span><span class="en">Low-Temp (≤100°C) Cost-Effective Large-Area Flexible Circuits</span></p>
+        </div>
+        <div class="patent-card">
+          <div class="patent-badge">제10호 · 출원번호 10-2026-0257917</div>
+          <h4><span class="ko">고방열·저유전 세라믹 복합 기판 기반의 고주파 회로·방열 일체형 모듈 및 이의 제조방법</span><span class="en">High-Thermal &amp; Low-Loss Ceramic Composite RF Circuit Module</span></h4>
+          <p><span class="ko">고출력 GaN PA·전장 통신용 회로·방열 일체형 복합 기판</span><span class="en">Integrated Thermal-RF Substrate for High-Power GaN PA</span></p>
+        </div>
+      </div>
+
+      <!-- Phase 2: 9 Patents -->
+      <div class="patent-group-title">
+        <span class="ko">2단계 응용·확장 특허 9건 — 출원 완료 (2027.01.01)</span>
+        <span class="en">Phase 2: 9 Applied &amp; Structural Module Patents — Filed (Jan 1, 2027)</span>
+      </div>
+      <div class="patent-grid">
+        <div class="patent-card">
+          <div class="patent-badge">제12호 · 출원번호 10-2027-0000124</div>
+          <h4><span class="ko">비촉매 무전해 동도금 기반 초고주파 유전체 안테나 일체형 변성 폴리페닐렌 에테르(m-PPE) 하우징 및 이의 제조방법</span><span class="en">mmWave Dielectric Antenna-Integrated m-PPE Housing</span></h4>
+          <p><span class="ko">모바일 외장·전장 레이더/V2X·위성·드론용 초저손실 경량 하우징</span><span class="en">Ultra-Low Loss Lightweight Housing for Mobile, Auto &amp; Drone</span></p>
+        </div>
+        <div class="patent-card">
+          <div class="patent-badge">제13호 · 출원번호 10-2027-0000131</div>
+          <h4><span class="ko">다중 대역 복합안테나 및 선택적 이격 배치형 전자파 흡수 구조가 일체화된 3차원 유전체 기구 모듈 및 이의 제조방법</span><span class="en">3D Multi-Band Antenna Module with Spaced EMI Absorber Structure</span></h4>
+          <p><span class="ko">다중 방사체 격리 및 2.0mm 이격 후인쇄 전자파 흡수 일체화 모듈</span><span class="en">Multi-Radiator Isolation &amp; Direct-Printed Absorber Integration</span></p>
+        </div>
+        <div class="patent-card">
+          <div class="patent-badge">제14호 · 출원번호 10-2027-0000125</div>
+          <h4><span class="ko">비접촉 동일평면 도파관 커플링 급전부 및 다중 공진 슬롯 방사부를 구비하는 단면 일체형 초광대역 안테나, 이를 포함하는 유전체 기구 모듈 및 이의 제조방법</span><span class="en">Single-Sided Ultra-Wideband Antenna with Non-Contact CPW Coupling</span></h4>
+          <p><span class="ko">배면 접지·비아 0% 및 매칭리스 단면 1회 인쇄 초광대역 모듈</span><span class="en">Via-Free, Matching-Less Single-Sided Ultra-Wideband Module</span></p>
+        </div>
+        <div class="patent-card">
+          <div class="patent-badge">제16호 · 출원번호 10-2027-0000126</div>
+          <h4><span class="ko">안테나 일체형 이종수지 인서트 오버몰딩 기구 모듈 및 이의 제조방법</span><span class="en">Antenna-Integrated Multi-Resin Insert Overmolding Structural Module</span></h4>
+          <p><span class="ko">스마트워치·로봇 외피 충격흡수 및 인체 접촉 디튜닝 방지 유전체 버퍼 모듈</span><span class="en">Shock-Absorbing &amp; Detuning-Preventing Overmolded RF Module</span></p>
+        </div>
+        <div class="patent-card">
+          <div class="patent-badge">제17호 · 출원번호 10-2027-0000134</div>
+          <h4><span class="ko">개폐 연동 가변 커플링 및 비접촉 마찰 방어 단차 구조를 구비한 힌지 일체형 초고주파 안테나 모듈 및 이의 제조방법</span><span class="en">Hinge-Integrated RF Antenna Module with Variable Coupling &amp; Air-Gap</span></h4>
+          <p><span class="ko">폴더블·트라이폴드 단말기용 마찰 마모 0% 비접촉 가변 커플링 안테나</span><span class="en">Zero-Wear Non-Contact Variable Coupling for Foldable Devices</span></p>
+        </div>
+        <div class="patent-card">
+          <div class="patent-badge">제18호 · 출원번호 10-2027-0000128</div>
+          <h4><span class="ko">근접 및 촉각 감지 일체형 3차원 곡면 전자피부 센서 기구 모듈 및 이의 제조방법</span><span class="en">3D Curved Proximity &amp; Tactile Sensing E-Skin Structural Module</span></h4>
+          <p><span class="ko">협동·휴머노이드 로봇 고정 3D 곡면 충돌 안전·촉각 전자피부 커버</span><span class="en">3D Curved Safety &amp; Tactile E-Skin Cover for Humanoid/Cobots</span></p>
+        </div>
+        <div class="patent-card">
+          <div class="patent-badge">제19호 · 출원번호 10-2027-0000129</div>
+          <h4><span class="ko">3차원 곡면 유전체 기구물 일체형 저전압 면상 발열·제상 모듈 및 이의 제조방법</span><span class="en">3D Curved Dielectric-Integrated Low-Voltage Surface Defrosting Module</span></h4>
+          <p><span class="ko">77/79GHz 레이더 레이돔·라이다·ADAS 카메라 전파 무감쇠 제상 커버</span><span class="en">RF-Transparent Defrosting Cover for Radar, LiDAR &amp; ADAS</span></p>
+        </div>
+        <div class="patent-card">
+          <div class="patent-badge">제21호 · 출원번호 10-2027-0000136</div>
+          <h4><span class="ko">비접촉 개구면 커플링 기반 기생 패치 어레이 및 격벽 일체형 초고주파 위상배열 레이돔 모듈 및 이의 제조방법</span><span class="en">Aperture-Coupled Parasitic Patch Array &amp; Honeycomb Radome Module</span></h4>
+          <p><span class="ko">LEO 위성통신·5G/6G 평판 위상배열 상부 일체형 레이돔 모듈</span><span class="en">Upper Integrated Radome Module for LEO Satellite &amp; 5G/6G Phased Array</span></p>
+        </div>
+        <div class="patent-card">
+          <div class="patent-badge">제22호 · 출원번호 10-2027-0000138</div>
+          <h4><span class="ko">인쇄 작업성 극대화형 평탄 상면 및 오목 매립 배선 구조를 구비한 배터리 셀 홀더 일체형 센싱 캐리어 모듈 및 이의 제조방법</span><span class="en">Flat-Top &amp; Recessed Wiring Battery Cell Holder Sensing Carrier Module</span></h4>
+          <p><span class="ko">EV·ESS 배터리용 FPCB·와이어 하네스 대체 일체형 센싱 캐리어</span><span class="en">FPCB/Wire-Harness Replacement Sensing Carrier for EV &amp; ESS</span></p>
+        </div>
+      </div>
+
+      <div class="pipeline-note">
+        <span class="ko">※ 상기 14건의 출원 완료 특허 외에도, 2027년 5월 법인 설립 직후 출원 예정인 All-LCP 인서트 사출, 하이브리드 FPCB, 다층 초고주파 기판, 3-in-1 투명 안테나, 3D 곡면 FSS 레이돔, 수직 적층 모듈, 비접촉 유체·결빙 센서 등 <strong>8건의 후속 핵심 기술 파이프라인</strong>을 보유하여 총 22대 특허 포트폴리오를 완성합니다.</span>
+        <span class="en">※ In addition to the 14 filed patents above, WavePDS holds a pipeline of <strong>8 follow-up core technologies</strong> (including All-LCP insert molding, multi-layer mmWave substrates, 3-in-1 transparent antennas, 3D curved FSS radomes, and non-contact level/icing sensors) scheduled for filing immediately upon corporate establishment in May 2027, completing a 22-patent portfolio.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Track Record -->
+  <section id="track-record">
+    <div class="container">
+      <div class="section-tag">TRACK RECORD &amp; BUSINESS MODEL</div>
+      <h2 class="ko">대기업 양산 검증 레퍼런스 및 B2B 협업 모델</h2>
+      <h2 class="en">Global Tier-1 Mass-Production Track Record &amp; B2B Model</h2>
+
+      <div class="grid-2" style="margin-top: 28px;">
+        <div class="card">
+          <h3><span class="ko">삼성전자(Samsung Electronics) 양산 실적</span><span class="en">Samsung Electronics Mass Production</span></h3>
+          <p class="ko">비촉매 PDS 공법을 휴대폰 내장형 안테나 양산에 적용하여 U450 Main 안테나 및 GPS 안테나 양산·공급 완료 (1차 벤더 파트너십)</p>
+          <p class="en">Mass-produced and supplied U450 Main &amp; GPS internal antennas utilizing non-catalytic PDS technology via Tier-1 partner.</p>
+        </div>
+        <div class="card">
+          <h3><span class="ko">LG전자(LG Electronics) 양산 실적</span><span class="en">LG Electronics Mass Production</span></h3>
+          <p class="ko">비촉매 PDS 공법 기반 WEETLE Main 안테나 및 DIV 안테나 양산·공급 완료 및 인탑스(INTOPS) 시제품 신뢰성 검증 완료</p>
+          <p class="en">Mass-produced and supplied WEETLE Main &amp; DIV antennas, plus completed prototype reliability verification with INTOPS.</p>
+        </div>
+        <div class="card">
+          <h3><span class="ko">에셋 라이트(Fabless·Foundry) B2B 협업</span><span class="en">Asset-Light B2B Collaboration</span></h3>
+          <p class="ko">핵심 비촉매 시드 잉크 레시피 및 공정 품질 표준은 당사가 직접 통제하며, 검증된 국내 정밀 사출·인쇄·도금 협력사 네트워크를 통해 시제품 제작, 위탁 양산 및 기술 라이선싱(실시권 허락)을 원스톱으로 제공합니다.</p>
+          <p class="en">WavePDS controls proprietary seed ink formulations and quality standards while delivering prototypes, contract mass production, and IP licensing through vetted domestic molding, printing, and plating partners.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Contact -->
+  <section id="contact" style="border-bottom: none;">
+    <div class="container">
+      <div class="section-tag">CONTACT US</div>
+      <h2 class="ko">기술 상담 · 시편 검토 · 파트너십 문의</h2>
+      <h2 class="en">Technology Consultation &amp; Partnership Inquiry</h2>
+      <p class="section-desc ko">1차 벤더 원가절감(VA/VE) 부품 공동개발, 사출·인쇄·도금 양산 협력, 연구개발 시편 제작 및 특허 기술 라이선싱 문의를 환영합니다.</p>
+      <p class="section-desc en">We welcome inquiries regarding Tier-1 VA/VE component co-development, molding/printing/plating partnerships, prototype fabrication, and IP licensing.</p>
+
+      <div class="contact-box">
+        <div>
+          <h3 style="margin-bottom: 14px;"><span class="ko">직접 문의 채널</span><span class="en">Direct Inquiry Channel</span></h3>
+          <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">
+            <span class="ko">비구속적 기술 검토 의향서(LOI) 체결 및 NDA 기반 3D 회로 시편 제작 상담을 신속히 지원합니다.</span>
+            <span class="en">We promptly support non-binding Letters of Intent (LOI) and NDA-protected 3D circuit sample evaluations.</span>
+          </p>
+          <a href="mailto:posboss@naver.com" class="btn-primary">
+            <span class="ko">이메일로 바로 문의하기 (posboss@naver.com)</span>
+            <span class="en">Send Direct E-mail (posboss@naver.com)</span>
+          </a>
+        </div>
+        <ul class="info-list">
+          <li><strong><span class="ko">기업명</span><span class="en">Company</span></strong> 주식회사 웨이브피디에스 (설립예정) / WavePDS Co., Ltd.</li>
+          <li><strong><span class="ko">대표자</span><span class="en">CEO</span></strong> 최종성 (Jong-Sung Choi / Principal Inventor)</li>
+          <li><strong><span class="ko">연락처</span><span class="en">Mobile</span></strong> +82-10-3739-6130</li>
+          <li><strong><span class="ko">이메일</span><span class="en">E-mail</span></strong> posboss@naver.com</li>
+          <li><strong><span class="ko">도메인</span><span class="en">Website</span></strong> www.wavepds.co.kr | wavepds.com | wavepds.kr</li>
+          <li><strong><span class="ko">활동 거점</span><span class="en">Location</span></strong> 대한민국 경기도 부천시 (수도권 서남부 제조 벨트)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2027 WavePDS Co., Ltd. (주식회사 웨이브피디에스). All Rights Reserved.
+  </footer>
+
+  <script>
+    function toggleLang() {
+      const body = document.body;
+      if (body.classList.contains('lang-ko')) {
+        body.classList.remove('lang-ko');
+        body.classList.add('lang-en');
+      } else {
+        body.classList.remove('lang-en');
+        body.classList.add('lang-ko');
+      }
+    }
+  </script>
+</body>
+</html>
