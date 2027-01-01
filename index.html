@@ -498,5 +498,24 @@
     });
   })();
 </script>
+<script>
+  (function() {
+    // 1. 상단 왼쪽 파란색 WP 텍스트 박스를 실제 구리 WP 로고 이미지로 교체
+    const oldBadge = document.querySelector('.logo-badge');
+    if (oldBadge) {
+      const logoImg = document.createElement('img');
+      logoImg.src = 'logo.png';
+      logoImg.alt = 'WavePDS Logo';
+      logoImg.style.cssText = 'height: 40px; width: 40px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(217, 160, 102, 0.45);';
+      oldBadge.replaceWith(logoImg);
+    }
+    // 2. 브라우저 탭 왼쪽 파비콘(Favicon)에도 WP 로고 자동 적용
+    const favicon = document.createElement('link');
+    favicon.rel = 'icon';
+    favicon.type = 'image/png';
+    favicon.href = 'logo.png';
+    document.head.appendChild(favicon);
+  })();
+</script>
 </body>
 </html>
